@@ -1,0 +1,5 @@
+FROM karust/openserp:latest
+
+ENTRYPOINT ["sh", "-c"]
+
+CMD ["PORT=${PORT:-7000}; if [ -n \"$HTTP_PROXY\" ]; then exec openserp serve -a 0.0.0.0 -p \"$PORT\" --proxy \"$HTTP_PROXY\"; else exec openserp serve -a 0.0.0.0 -p \"$PORT\"; fi"]
